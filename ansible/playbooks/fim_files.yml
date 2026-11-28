@@ -1,0 +1,38 @@
+---
+# =============================================================================
+# MedPharma Distribution — surveillance FIM des fichiers sensibles (BF6)
+# Configure syscheck (surveillance d'intégrité) sur les serveurs Linux.
+# Exécution : ansible-playbook -i inventory.ini playbooks/fim_files.yml
+# =============================================================================
+- name: Surveillance d'integrite des fichiers critiques (FIM)
+  hosts: linux
+  become: true
+  vars:
+    fim_files:
+      - /etc/passwd
+      - /etc/shadow
+      - /etc/sudoers
+      - /etc/ssh/sshd_config
+      - /etc/samba/smb.conf
+      - /var/www/html
+
+  tasks:
+    - name: Bloc syscheck personnalise dans ossec.conf
+      ansible.builtin.blockinfile:
+        path: /var/ossec/etc/ossec.conf
+        marker: "<!-- {mark} ANSIBLE FIM MedPharma -->"
+        block: |
+          <syscheck>
+            <directories>{{ fim_files | join(',') }}</directories>
+            <check_all>yes</check_all>
+            <realtime>yes</realtime>
+            <report_changes>yes</report_changes>
+            <alert_new_files>yes</alert_new_files>
+          </syscheck>
+      notify: redemarrage agent
+
+  handlers:
+    - name: redemarrage agent
+      ansible.builtin.systemd:
+        name: wazuh-agent
+        state: restarted

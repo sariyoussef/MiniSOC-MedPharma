@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 10 — Suricata: injection SQL UNION SELECT detectee sur le reseau
+Date: 2026-11-26T20:27:09.000+0100
+
+Alerte Wazuh
+Niveau : 10
+Regle : 100211
+Description : Suricata: injection SQL UNION SELECT detectee sur le reseau
+Source : 10.0.0.50
+Agent : SURICATA-PROBE
+Horodatage : 2026-11-26T20:27:07.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

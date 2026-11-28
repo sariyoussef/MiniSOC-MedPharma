@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 10 — Suricata: tentative d'activation de la porte derivee vsftpd 2.3.4
+Date: 2026-11-26T20:26:42.000+0100
+
+Alerte Wazuh
+Niveau : 10
+Regle : 100210
+Description : Suricata: tentative d'activation de la porte derivee vsftpd 2.3.4
+Source : 10.0.0.50
+Agent : SURICATA-PROBE
+Horodatage : 2026-11-26T20:26:39.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

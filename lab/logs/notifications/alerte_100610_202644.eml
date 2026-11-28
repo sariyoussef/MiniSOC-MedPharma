@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 12 — Correlation: exploitation vsftpd confirmee par le reseau et l'hote
+Date: 2026-11-26T20:26:44.000+0100
+
+Alerte Wazuh
+Niveau : 12
+Regle : 100610
+Description : Correlation: exploitation vsftpd confirmee par le reseau et l'hote
+Source : 10.0.0.50
+Agent : SURICATA-PROBE
+Horodatage : 2026-11-26T20:26:42.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

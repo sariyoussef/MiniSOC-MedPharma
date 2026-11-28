@@ -1,0 +1,20 @@
+# =============================================================================
+# MedPharma Distribution — signatures locales Suricata (Mini-SOC)
+# -----------------------------------------------------------------------------
+# Règles dédiées aux scénarios de validation du laboratoire (S1 à S7).
+# Syntaxe Suricata ; l'option « pscan » active la détection de balayage de
+# ports (équivalent des règles ET scan / événements d'anomalie).
+# =============================================================================
+
+# --- S1 : balayage de ports depuis le WAN simulé -------------------------------
+alert ip $WAN_NET any -> $HOME_NET any (msg:"MEDPHARMA SCAN Balayage de ports depuis le WAN"; pscan: count 25, seconds 10; classtype:scan; sid:1000001; rev:1;)
+
+# --- S2 : force brute SSH (vue réseau : rafale de connexions TCP/22) -----------
+alert tcp $WAN_NET any -> $META2 22 (msg:"MEDPHARMA SSH Rafale de tentatives de connexion SSH"; threshold: type both, track by_src, count 8, seconds 60; classtype:attempted-admin; sid:1000005; rev:1;)
+
+# --- S4 : porte dérobée vsftpd 2.3.4 (Metasploitable 2) -------------------------
+alert tcp $WAN_NET any -> $META2 21 (msg:"MEDPHARMA BACKDOOR Tentative d'activation de la porte derivee vsftpd 2.3.4"; flow:to_server; content:"USER "; content:":)"; classtype:trojan-activity; sid:1000002; rev:1;)
+
+# --- S5 : injections SQL sur DVWA (application web de test) ---------------------
+alert tcp $WAN_NET any -> $DVWA 80 (msg:"MEDPHARMA WEB Injection SQL UNION SELECT detectee"; flow:to_server; content:"union"; nocase; content:"select"; nocase; classtype:web-application-attack; sid:1000003; rev:1;)
+alert tcp $WAN_NET any -> $DVWA 80 (msg:"MEDPHARMA WEB Injection SQL par tautologie detectee"; flow:to_server; content:"' or "; nocase; classtype:web-application-attack; sid:1000004; rev:1;)

@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 10 — Attaque par force brute SSH detectee (8 echecs en 60 s)
+Date: 2026-11-26T20:25:52.000+0100
+
+Alerte Wazuh
+Niveau : 10
+Regle : 100101
+Description : Attaque par force brute SSH detectee (8 echecs en 60 s)
+Source : 10.0.0.50
+Agent : META2
+Horodatage : 2026-11-26T20:25:49.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

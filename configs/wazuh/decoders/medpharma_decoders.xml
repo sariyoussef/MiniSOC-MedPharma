@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MedPharma Distribution — décodeurs Wazuh (Mini-SOC)
+  Extrait les champs (utilisateur, IP source, fichier...) des journaux
+  collectés : sshd, vsftpd, apache, événements Windows, syscheck (FIM),
+  filterlog pfSense, alertes EVE Suricata.
+-->
+<decoder_set>
+
+  <!-- Journaux sshd (Linux) : échecs et succès d'authentification -->
+  <decoder name="sshd">
+    <program_name>sshd</program_name>
+  </decoder>
+  <decoder name="sshd-auth-fail">
+    <parent>sshd</parent>
+    <regex>Failed \S+ for (?:invalid user )?(\S+) from (\S+) port (\d+)</regex>
+    <order>user,srcip,srcport</order>
+  </decoder>
+
+  <!-- Serveur FTP vsftpd (Metasploitable 2) -->
+  <decoder name="vsftpd">
+    <program_name>vsftpd</program_name>
+  </decoder>
+  <decoder name="vsftpd-user">
+    <parent>vsftpd</parent>
+    <regex>USER (\S+) \(client (\S+)\)</regex>
+    <order>user,srcip</order>
+  </decoder>
+
+  <!-- Journaux web Apache (DVWA / serveur vitrine) -->
+  <decoder name="apache">
+    <program_name>apache</program_name>
+  </decoder>
+  <decoder name="apache-access">
+    <parent>apache</parent>
+    <regex>^(\S+) \S+ \S+ "GET (.+?)"</regex>
+    <order>srcip,url</order>
+  </decoder>
+
+  <!-- Événements de sécurité Windows (agent, format WinEvt) -->
+  <decoder name="windows-security">
+    <program_name>WinEvt</program_name>
+  </decoder>
+  <decoder name="winevt-4625">
+    <parent>windows-security</parent>
+    <regex>^4625 .{1,40}Compte=(\S+) Source=(\S+) Poste=(\S+)</regex>
+    <order>user,srcip,hostname</order>
+  </decoder>
+
+  <!-- Surveillance d'intégrité des fichiers (syscheck / FIM) -->
+  <decoder name="syscheck">
+    <program_name>syscheck</program_name>
+  </decoder>
+  <decoder name="syscheck-file">
+    <parent>syscheck</parent>
+    <regex>File modified: (\S+)</regex>
+    <order>filename</order>
+  </decoder>
+
+  <!-- Journaux du pare-feu pfSense (syslog filterlog) -->
+  <decoder name="pfsense-filterlog">
+    <program_name>filterlog</program_name>
+  </decoder>
+  <decoder name="filterlog-detail">
+    <parent>pfsense-filterlog</parent>
+    <regex>(\w+) (\w+) \w+ (\S+):(\d+) -> (\S+):(\d+)</regex>
+    <order>action,rule,srcip,srcport,dstip,dstport</order>
+  </decoder>
+
+</decoder_set>

@@ -1,0 +1,1247 @@
+{
+    "auto_close": true,
+    "auto_open": false,
+    "auto_start": false,
+    "filename": "medpharma-mini-soc.gns3",
+    "grid_size": 75,
+    "name": "MedPharma-MiniSOC",
+    "project_id": "b8a7c2d4-9e11-4a70-8f3c-5d6219a7e401",
+    "revision": 9,
+    "show_grid": true,
+    "show_interface_labels": true,
+    "show_layers": false,
+    "snap_to_grid": true,
+    "supplier": {
+        "logo": null,
+        "symbol": null,
+        "url": "https://github.com/youssef-sari/minisoc-medpharma"
+    },
+    "topology": {
+        "annotations": [
+            {
+                "annotation_id": "5c997052-6e05-46fe-b36a-9ee8cb5ad218",
+                "x": -420,
+                "y": -560,
+                "width": 2120,
+                "height": 180,
+                "rotation": 0,
+                "type": "rectangle",
+                "color": "#c9d3dd",
+                "border_color": "#8a99ab",
+                "border_style": "solid",
+                "border_width": 2,
+                "z": 0
+            },
+            {
+                "annotation_id": "fd4d4c14-afad-4735-8160-c9f67d1b3f0d",
+                "x": -410,
+                "y": -552,
+                "width": 2100,
+                "height": 30,
+                "rotation": 0,
+                "type": "text",
+                "color": "#33475c",
+                "font_family": "TypeWriter",
+                "font_size": 12,
+                "font_weight": "bold",
+                "text": "WAN simulé — 10.0.0.0/24",
+                "z": 0
+            },
+            {
+                "annotation_id": "81f169f0-a3fc-4a50-8440-00d6795f4ff5",
+                "x": -960,
+                "y": 100,
+                "width": 760,
+                "height": 560,
+                "rotation": 0,
+                "type": "rectangle",
+                "color": "#cfe0f5",
+                "border_color": "#8a99ab",
+                "border_style": "solid",
+                "border_width": 2,
+                "z": 0
+            },
+            {
+                "annotation_id": "c7b5be1f-e213-4640-8e61-4cf5a61f0a4f",
+                "x": -950,
+                "y": 108,
+                "width": 740,
+                "height": 30,
+                "rotation": 0,
+                "type": "text",
+                "color": "#33475c",
+                "font_family": "TypeWriter",
+                "font_size": 12,
+                "font_weight": "bold",
+                "text": "VLAN 10 — LAN utilisateurs — 192.168.10.0/24",
+                "z": 0
+            },
+            {
+                "annotation_id": "490bbc80-c8c4-4145-bfab-c6f5d5516a9d",
+                "x": -160,
+                "y": 100,
+                "width": 680,
+                "height": 560,
+                "rotation": 0,
+                "type": "rectangle",
+                "color": "#fdeed3",
+                "border_color": "#8a99ab",
+                "border_style": "solid",
+                "border_width": 2,
+                "z": 0
+            },
+            {
+                "annotation_id": "314340c9-23e9-4cca-a5cc-3076fd225e4d",
+                "x": -150,
+                "y": 108,
+                "width": 660,
+                "height": 30,
+                "rotation": 0,
+                "type": "text",
+                "color": "#33475c",
+                "font_family": "TypeWriter",
+                "font_size": 12,
+                "font_weight": "bold",
+                "text": "VLAN 20 — DMZ — 192.168.20.0/24",
+                "z": 0
+            },
+            {
+                "annotation_id": "52e90a76-3e8d-4f34-952f-5907666e6543",
+                "x": 560,
+                "y": 100,
+                "width": 720,
+                "height": 560,
+                "rotation": 0,
+                "type": "rectangle",
+                "color": "#d8f0dc",
+                "border_color": "#8a99ab",
+                "border_style": "solid",
+                "border_width": 2,
+                "z": 0
+            },
+            {
+                "annotation_id": "b8a842d9-885d-4e17-b7ad-f7e4451b5a7a",
+                "x": 570,
+                "y": 108,
+                "width": 700,
+                "height": 30,
+                "rotation": 0,
+                "type": "text",
+                "color": "#33475c",
+                "font_family": "TypeWriter",
+                "font_size": 12,
+                "font_weight": "bold",
+                "text": "VLAN 30 — Serveurs internes — 192.168.30.0/24",
+                "z": 0
+            },
+            {
+                "annotation_id": "11d9fbce-99ae-4310-b7f6-988372aea836",
+                "x": 1320,
+                "y": 100,
+                "width": 700,
+                "height": 560,
+                "rotation": 0,
+                "type": "rectangle",
+                "color": "#e6def8",
+                "border_color": "#8a99ab",
+                "border_style": "solid",
+                "border_width": 2,
+                "z": 0
+            },
+            {
+                "annotation_id": "faa3abac-11f1-4119-a58e-9c1f4cde2cf9",
+                "x": 1330,
+                "y": 108,
+                "width": 680,
+                "height": 30,
+                "rotation": 0,
+                "type": "text",
+                "color": "#33475c",
+                "font_family": "TypeWriter",
+                "font_size": 12,
+                "font_weight": "bold",
+                "text": "VLAN 99 — Administration / SOC — 192.168.99.0/24",
+                "z": 0
+            },
+            {
+                "annotation_id": "09a4cbb0-1d8d-4b78-9edd-a553b672a68c",
+                "x": 320,
+                "y": -720,
+                "width": 900,
+                "height": 60,
+                "rotation": 0,
+                "type": "text",
+                "color": "#1a2b3c",
+                "font_family": "TypeWriter",
+                "font_size": 16,
+                "font_weight": "bold",
+                "text": "MedPharma Distribution — Mini-SOC (PFE Youssef Sari, ISET Nabeul)",
+                "z": 0
+            },
+            {
+                "annotation_id": "16b92044-df98-4990-8978-11df6f1a1ffa",
+                "x": -420,
+                "y": 720,
+                "width": 1100,
+                "height": 80,
+                "rotation": 0,
+                "type": "text",
+                "color": "#4a5a6a",
+                "font_family": "TypeWriter",
+                "font_size": 11,
+                "font_weight": "normal",
+                "text": "Nœuds cloud = services simulés par le banc d'essai (lab/) ; pfSense-CE (QEMU) démarre après import de l'image ISO 2.7.2 — voir README_GNS3.md",
+                "z": 0
+            }
+        ],
+        "links": [
+            {
+                "link_id": "36e328b7-0725-4b60-8daf-cf32948cb78a",
+                "link_style": "dash",
+                "nodes": [
+                    {
+                        "node_id": "1b57ddd6-deee-47b2-b343-f6cf3f60c1ef",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": "em0 WAN"
+                        }
+                    },
+                    {
+                        "node_id": "d172254f-8d79-4b0f-bb9d-c59eea514983",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": "Eth0"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "7367f67e-ea63-4d9e-a1af-1595ea2d4098",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "1b57ddd6-deee-47b2-b343-f6cf3f60c1ef",
+                        "adapter_number": 1,
+                        "port_number": 0,
+                        "label": {
+                            "text": "em1 LAN"
+                        }
+                    },
+                    {
+                        "node_id": "f6f947de-d9ff-4e57-8bee-bb5e634c96fc",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": "Eth0"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "4f59290f-fcbb-4178-8ad8-33293714e642",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "1b57ddd6-deee-47b2-b343-f6cf3f60c1ef",
+                        "adapter_number": 2,
+                        "port_number": 0,
+                        "label": {
+                            "text": "em2 DMZ"
+                        }
+                    },
+                    {
+                        "node_id": "5e5cbe38-402a-46b2-bcba-792ea00dee3f",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": "Eth0"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "1874c6ac-61c0-488a-b2c0-895659352f03",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "1b57ddd6-deee-47b2-b343-f6cf3f60c1ef",
+                        "adapter_number": 3,
+                        "port_number": 0,
+                        "label": {
+                            "text": "em3 SRV"
+                        }
+                    },
+                    {
+                        "node_id": "9d5c5ed5-7dec-47c3-b8e6-44d7e962d001",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": "Eth0"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "f12e1bc3-d9cc-4007-b2e0-e4ee0e8e2f5f",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "1b57ddd6-deee-47b2-b343-f6cf3f60c1ef",
+                        "adapter_number": 4,
+                        "port_number": 0,
+                        "label": {
+                            "text": "em4 SOC"
+                        }
+                    },
+                    {
+                        "node_id": "2fbd73ae-6f46-4dd9-b329-88501e855230",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": "Eth0"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "f8c3c611-de6f-4357-bcf6-6bb938a6f846",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "b2d8fb97-ae01-4ab5-8f87-a7a827a8e437",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "d172254f-8d79-4b0f-bb9d-c59eea514983",
+                        "adapter_number": 0,
+                        "port_number": 1,
+                        "label": {
+                            "text": "Eth1"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "75fdba71-3fe6-4c06-b31e-ba3e5ad1a7ed",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "b7f7c917-cc01-4c17-8cc2-1fcd926617b3",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "d172254f-8d79-4b0f-bb9d-c59eea514983",
+                        "adapter_number": 0,
+                        "port_number": 2,
+                        "label": {
+                            "text": "Eth2"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "f336a5e6-4e04-41c5-964f-0bd4800cf27b",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "c1455b7b-a321-4067-81c9-c9179df72ee6",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "f6f947de-d9ff-4e57-8bee-bb5e634c96fc",
+                        "adapter_number": 0,
+                        "port_number": 3,
+                        "label": {
+                            "text": "Eth3"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "afe178f1-8201-417c-b4f6-c5d26ff996f4",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "dd66de4e-e79b-4e2e-8ee4-2e73666ac72d",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "5e5cbe38-402a-46b2-bcba-792ea00dee3f",
+                        "adapter_number": 0,
+                        "port_number": 4,
+                        "label": {
+                            "text": "Eth4"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "22c24352-84f6-4c68-8549-8df5452892e7",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "74d60882-1a62-4d3b-9431-99f89ff2709e",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "5e5cbe38-402a-46b2-bcba-792ea00dee3f",
+                        "adapter_number": 0,
+                        "port_number": 5,
+                        "label": {
+                            "text": "Eth5"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "84911dc3-5c39-48e2-88a8-6550fb29aae0",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "2b6468dd-72a4-4ace-b3af-a697e15b5889",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "5e5cbe38-402a-46b2-bcba-792ea00dee3f",
+                        "adapter_number": 0,
+                        "port_number": 6,
+                        "label": {
+                            "text": "Eth6"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "e28b38e4-90d0-4651-ba0d-b46a3632aeb6",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "d90494e0-6ca1-4946-9585-2309683e4db2",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "9d5c5ed5-7dec-47c3-b8e6-44d7e962d001",
+                        "adapter_number": 0,
+                        "port_number": 7,
+                        "label": {
+                            "text": "Eth7"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "65ac1ffb-eb37-4bfe-a199-3dbdd4fbc8a2",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "8af62cb4-82cd-4034-9adb-8114060d0ad0",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "9d5c5ed5-7dec-47c3-b8e6-44d7e962d001",
+                        "adapter_number": 0,
+                        "port_number": 1,
+                        "label": {
+                            "text": "Eth1"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "bc069d6b-04ea-4e36-9a7e-40037a668853",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "d0678c53-bdb8-4e32-bcf5-c23a201415c7",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "9d5c5ed5-7dec-47c3-b8e6-44d7e962d001",
+                        "adapter_number": 0,
+                        "port_number": 2,
+                        "label": {
+                            "text": "Eth2"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "548159b3-52a9-44c9-ac8f-d62c049c8889",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "95db2abc-3c39-4a68-a9b8-03413b6933b6",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "2fbd73ae-6f46-4dd9-b329-88501e855230",
+                        "adapter_number": 0,
+                        "port_number": 3,
+                        "label": {
+                            "text": "Eth3"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "a12dd6c9-8832-4f30-9cb9-448598b09bee",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "1e43216d-4d8b-497a-86d4-28c1f2477ca9",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "2fbd73ae-6f46-4dd9-b329-88501e855230",
+                        "adapter_number": 0,
+                        "port_number": 4,
+                        "label": {
+                            "text": "Eth4"
+                        }
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "link_id": "9d46581b-d21b-4c71-8ffc-463174e7aa3a",
+                "link_style": "solid",
+                "nodes": [
+                    {
+                        "node_id": "33ed09ce-3cad-42bd-8a97-e0090485608c",
+                        "adapter_number": 0,
+                        "port_number": 0,
+                        "label": {
+                            "text": ""
+                        }
+                    },
+                    {
+                        "node_id": "2fbd73ae-6f46-4dd9-b329-88501e855230",
+                        "adapter_number": 0,
+                        "port_number": 5,
+                        "label": {
+                            "text": "Eth5"
+                        }
+                    }
+                ],
+                "suspend": false
+            }
+        ],
+        "nodes": [
+            {
+                "compute_id": "local",
+                "name": "SW-WAN",
+                "node_id": "d172254f-8d79-4b0f-bb9d-c59eea514983",
+                "node_type": "ethernet_switch",
+                "properties": {
+                    "ports_mapping": [
+                        {
+                            "name": "Ethernet0",
+                            "port_number": 0,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet1",
+                            "port_number": 1,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet2",
+                            "port_number": 2,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet3",
+                            "port_number": 3,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet4",
+                            "port_number": 4,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet5",
+                            "port_number": 5,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet6",
+                            "port_number": 6,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet7",
+                            "port_number": 7,
+                            "type": "access",
+                            "vlan": 1
+                        }
+                    ]
+                },
+                "x": 640,
+                "y": -360,
+                "z": 1,
+                "symbol": ":/symbols/ethernet_switch.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SW-WAN",
+                    "x": -20,
+                    "y": -25
+                }
+            },
+            {
+                "compute_id": "local",
+                "name": "SW-LAN",
+                "node_id": "f6f947de-d9ff-4e57-8bee-bb5e634c96fc",
+                "node_type": "ethernet_switch",
+                "properties": {
+                    "ports_mapping": [
+                        {
+                            "name": "Ethernet0",
+                            "port_number": 0,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet1",
+                            "port_number": 1,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet2",
+                            "port_number": 2,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet3",
+                            "port_number": 3,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet4",
+                            "port_number": 4,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet5",
+                            "port_number": 5,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet6",
+                            "port_number": 6,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet7",
+                            "port_number": 7,
+                            "type": "access",
+                            "vlan": 1
+                        }
+                    ]
+                },
+                "x": -660,
+                "y": 260,
+                "z": 1,
+                "symbol": ":/symbols/ethernet_switch.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SW-LAN",
+                    "x": -20,
+                    "y": -25
+                }
+            },
+            {
+                "compute_id": "local",
+                "name": "SW-DMZ",
+                "node_id": "5e5cbe38-402a-46b2-bcba-792ea00dee3f",
+                "node_type": "ethernet_switch",
+                "properties": {
+                    "ports_mapping": [
+                        {
+                            "name": "Ethernet0",
+                            "port_number": 0,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet1",
+                            "port_number": 1,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet2",
+                            "port_number": 2,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet3",
+                            "port_number": 3,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet4",
+                            "port_number": 4,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet5",
+                            "port_number": 5,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet6",
+                            "port_number": 6,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet7",
+                            "port_number": 7,
+                            "type": "access",
+                            "vlan": 1
+                        }
+                    ]
+                },
+                "x": -140,
+                "y": 260,
+                "z": 1,
+                "symbol": ":/symbols/ethernet_switch.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SW-DMZ",
+                    "x": -20,
+                    "y": -25
+                }
+            },
+            {
+                "compute_id": "local",
+                "name": "SW-SRV",
+                "node_id": "9d5c5ed5-7dec-47c3-b8e6-44d7e962d001",
+                "node_type": "ethernet_switch",
+                "properties": {
+                    "ports_mapping": [
+                        {
+                            "name": "Ethernet0",
+                            "port_number": 0,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet1",
+                            "port_number": 1,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet2",
+                            "port_number": 2,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet3",
+                            "port_number": 3,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet4",
+                            "port_number": 4,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet5",
+                            "port_number": 5,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet6",
+                            "port_number": 6,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet7",
+                            "port_number": 7,
+                            "type": "access",
+                            "vlan": 1
+                        }
+                    ]
+                },
+                "x": 380,
+                "y": 260,
+                "z": 1,
+                "symbol": ":/symbols/ethernet_switch.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SW-SRV",
+                    "x": -20,
+                    "y": -25
+                }
+            },
+            {
+                "compute_id": "local",
+                "name": "SW-SOC",
+                "node_id": "2fbd73ae-6f46-4dd9-b329-88501e855230",
+                "node_type": "ethernet_switch",
+                "properties": {
+                    "ports_mapping": [
+                        {
+                            "name": "Ethernet0",
+                            "port_number": 0,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet1",
+                            "port_number": 1,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet2",
+                            "port_number": 2,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet3",
+                            "port_number": 3,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet4",
+                            "port_number": 4,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet5",
+                            "port_number": 5,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet6",
+                            "port_number": 6,
+                            "type": "access",
+                            "vlan": 1
+                        },
+                        {
+                            "name": "Ethernet7",
+                            "port_number": 7,
+                            "type": "access",
+                            "vlan": 1
+                        }
+                    ]
+                },
+                "x": 900,
+                "y": 260,
+                "z": 1,
+                "symbol": ":/symbols/ethernet_switch.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SW-SOC",
+                    "x": -20,
+                    "y": -25
+                }
+            },
+            {
+                "compute_id": "local",
+                "name": "pfSense-CE",
+                "node_id": "1b57ddd6-deee-47b2-b343-f6cf3f60c1ef",
+                "node_type": "qemu",
+                "properties": {
+                    "adapter_type": "e1000",
+                    "adapters": 5,
+                    "boot_priority": "dc",
+                    "console_type": "vnc",
+                    "hda_disk_image": "empty100G.qcow2",
+                    "hda_disk_interface": "virtio",
+                    "ram": 2048,
+                    "arch": "x86_64",
+                    "kvm": "allow",
+                    "status": "stopped",
+                    "first_port_name": "WAN(em0)",
+                    "port_name_format": "em{0}",
+                    "port_segment_size": 0
+                },
+                "x": 640,
+                "y": 60,
+                "z": 1,
+                "symbol": ":/symbols/firewall.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; font-weight: bold; z-index: 1",
+                    "text": "pfSense-CE",
+                    "x": -12,
+                    "y": -38
+                }
+            },
+            {
+                "compute_id": "local",
+                "name": "kali",
+                "node_id": "b2d8fb97-ae01-4ab5-8f87-a7a827a8e437",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 300,
+                "y": 20,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "kali 10.0.0.50",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Attaquant simulé — Kali (test uniquement) — 10.0.0.50"
+            },
+            {
+                "compute_id": "local",
+                "name": "nat-internet",
+                "node_id": "b7f7c917-cc01-4c17-8cc2-1fcd926617b3",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 980,
+                "y": 20,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "nat-internet 10.0.0.9",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "NAT cloud (Internet simulé) — 10.0.0.9"
+            },
+            {
+                "compute_id": "local",
+                "name": "WIN-PC-01",
+                "node_id": "c1455b7b-a321-4067-81c9-c9179df72ee6",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": -660,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "WIN-PC-01 192.168.10.15",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Poste utilisateur — 192.168.10.15"
+            },
+            {
+                "compute_id": "local",
+                "name": "WEB-SRV",
+                "node_id": "dd66de4e-e79b-4e2e-8ee4-2e73666ac72d",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": -370,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "WEB-SRV 192.168.20.10",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Serveur web vitrine — 192.168.20.10"
+            },
+            {
+                "compute_id": "local",
+                "name": "DVWA",
+                "node_id": "74d60882-1a62-4d3b-9431-99f89ff2709e",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": -140,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "DVWA 192.168.20.20",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Cible web de test — 192.168.20.20"
+            },
+            {
+                "compute_id": "local",
+                "name": "META2",
+                "node_id": "2b6468dd-72a4-4ace-b3af-a697e15b5889",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 90,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "META2 192.168.20.30",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Metasploitable 2 (cible) — 192.168.20.30"
+            },
+            {
+                "compute_id": "local",
+                "name": "SRV-AD01",
+                "node_id": "d90494e0-6ca1-4946-9585-2309683e4db2",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 100,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SRV-AD01 192.168.30.10",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "AD DS / DNS — 192.168.30.10"
+            },
+            {
+                "compute_id": "local",
+                "name": "SRV-FILES",
+                "node_id": "8af62cb4-82cd-4034-9adb-8114060d0ad0",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 380,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SRV-FILES 192.168.30.20",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Serveur de fichiers — 192.168.30.20"
+            },
+            {
+                "compute_id": "local",
+                "name": "SRV-ERP",
+                "node_id": "d0678c53-bdb8-4e32-bcf5-c23a201415c7",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 660,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SRV-ERP 192.168.30.30",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "ERP — 192.168.30.30"
+            },
+            {
+                "compute_id": "local",
+                "name": "WAZUH-MGR",
+                "node_id": "95db2abc-3c39-4a68-a9b8-03413b6933b6",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 620,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "WAZUH-MGR 192.168.99.10",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Wazuh manager (SIEM) — 192.168.99.10"
+            },
+            {
+                "compute_id": "local",
+                "name": "SURICATA-PROBE",
+                "node_id": "1e43216d-4d8b-497a-86d4-28c1f2477ca9",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 900,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "SURICATA-PROBE 192.168.99.20",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Sonde IDS (SPAN) — 192.168.99.20"
+            },
+            {
+                "compute_id": "local",
+                "name": "ANSIBLE-CTL",
+                "node_id": "33ed09ce-3cad-42bd-8a97-e0090485608c",
+                "node_type": "cloud",
+                "properties": {
+                    "interfaces": [],
+                    "remote_interfaces": []
+                },
+                "x": 1180,
+                "y": 640,
+                "z": 1,
+                "symbol": ":/symbols/cloud.svg",
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter; font-size: 10; z-index: 1",
+                    "text": "ANSIBLE-CTL 192.168.99.30",
+                    "x": -25,
+                    "y": -25
+                },
+                "description": "Contrôleur Ansible — 192.168.99.30"
+            }
+        ],
+        "computes": [
+            {
+                "compute_id": "local",
+                "host": "127.0.0.1",
+                "name": "Local",
+                "port": 3080,
+                "protocol": "http"
+            }
+        ]
+    },
+    "type": "topology",
+    "version": "2.2.42",
+    "variables": [],
+    "zoom": 68
+}

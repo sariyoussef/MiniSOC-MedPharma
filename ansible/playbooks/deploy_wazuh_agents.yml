@@ -1,0 +1,50 @@
+---
+# =============================================================================
+# MedPharma Distribution — playbook de déploiement des agents Wazuh (Linux)
+# Objectif O4 / BF5 : collecte centralisée des journaux vers WAZUH-MGR.
+# Exécution : ansible-playbook -i inventory.ini playbooks/deploy_wazuh_agents.yml
+# Prérequis  : le manager Wazuh est joignable sur 192.168.99.10:1515 (TLS).
+# =============================================================================
+- name: Deploiement des agents Wazuh sur les serveurs Linux
+  hosts: linux
+  become: true
+  vars:
+    wazuh_manager: 192.168.99.10
+    wazuh_agent_package: "https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.7.5-1_amd64.deb"
+
+  tasks:
+    - name: Telechargement du paquet agent
+      ansible.builtin.get_url:
+        url: "{{ wazuh_agent_package }}"
+        dest: /tmp/wazuh-agent.deb
+        mode: "0644"
+
+    - name: Installation de l'agent Wazuh
+      ansible.builtin.apt:
+        deb: /tmp/wazuh-agent.deb
+        state: present
+
+    - name: Configuration de l'adresse du manager (TLS)
+      ansible.builtin.lineinfile:
+        path: /var/ossec/etc/ossec.conf
+        regexp: "<address>.*</address>"
+        line: "      <address>{{ wazuh_manager }}</address>"
+        insertafter: "<client>"
+      notify: redemarrage agent
+
+    - name: Enregistrement de l'agent aupres du manager
+      ansible.builtin.command:
+        cmd: /var/ossec/bin/agent-auth -m {{ wazuh_manager }} -A {{ inventory_hostname }}
+      changed_when: false
+
+    - name: Assurance du demarrage du service
+      ansible.builtin.systemd:
+        name: wazuh-agent
+        state: started
+        enabled: true
+
+  handlers:
+    - name: redemarrage agent
+      ansible.builtin.systemd:
+        name: wazuh-agent
+        state: restarted

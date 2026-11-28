@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 10 — Windows: echecs d'authentification repetes (5 en 60 s)
+Date: 2026-11-26T20:26:23.000+0100
+
+Alerte Wazuh
+Niveau : 10
+Regle : 100201
+Description : Windows: echecs d'authentification repetes (5 en 60 s)
+Source : 192.168.10.77
+Agent : SRV-AD01
+Horodatage : 2026-11-26T20:26:18.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

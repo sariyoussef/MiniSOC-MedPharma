@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 8 — Suricata: rafale de tentatives de connexion SSH (vue reseau)
+Date: 2026-11-26T20:25:56.000+0100
+
+Alerte Wazuh
+Niveau : 8
+Regle : 100213
+Description : Suricata: rafale de tentatives de connexion SSH (vue reseau)
+Source : 10.0.0.50
+Agent : SURICATA-PROBE
+Horodatage : 2026-11-26T20:25:55.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

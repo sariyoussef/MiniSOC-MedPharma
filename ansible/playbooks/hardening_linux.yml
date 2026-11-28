@@ -1,0 +1,81 @@
+---
+# =============================================================================
+# MedPharma Distribution — durcissement des serveurs Linux (O6 / BF11)
+# Répond à la faiblesse P5 : politique commune et homogène sur tous les hôtes.
+# Exécution : ansible-playbook -i inventory.ini playbooks/hardening_linux.yml
+# Références : contrôles inspirés du référentiel CIS Ubuntu Server (niveau 1).
+# =============================================================================
+- name: Durcissement des serveurs Linux MedPharma
+  hosts: linux
+  become: true
+  vars:
+    ntp_servers: ["192.168.30.10"]
+    fw_allowed_tcp: [22]
+
+  tasks:
+    - name: Mise a jour des paquets (correctifs de securite)
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: safe
+
+    - name: Desactivation des services inutiles
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        state: stopped
+        enabled: false
+      loop: [telnet, rsh-server, tftpd-hpa]
+      failed_when: false
+
+    - name: Politique de mots de passe (longueur et complexite)
+      community.general.pamd:
+        name: common-password
+        type: password
+        control: required
+        module_path: pam_pwquality.so
+        module_arguments: "minlen=12 ucredit=-1 lcredit=-1 dcredit=-1"
+        state: updated
+
+    - name: Limitation des tentatives SSH (3 essais, delai 60 s)
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+      loop:
+        - { regexp: "^#?MaxAuthTries", line: "MaxAuthTries 3" }
+        - { regexp: "^#?LoginGraceTime", line: "LoginGraceTime 60" }
+        - { regexp: "^#?PermitRootLogin", line: "PermitRootLogin no" }
+        - { regexp: "^#?PasswordAuthentication", line: "PasswordAuthentication no" }
+        - { regexp: "^#?X11Forwarding", line: "X11Forwarding no" }
+      notify: rechargement sshd
+
+    - name: Synchronisation horaire (NTP interne)
+      ansible.builtin.lineinfile:
+        path: /etc/chrony/chrony.conf
+        line: "server {{ item }} iburst"
+        create: true
+      loop: "{{ ntp_servers }}"
+
+    - name: Journaux authentification conserves 6 mois
+      ansible.builtin.lineinfile:
+        path: /etc/logrotate.d/auth
+        create: true
+        line: "/var/log/auth.log { rotate 12 monthly missingok notifempty }"
+
+    - name: Pare-feu local actif (ufw) — seul SSH autorise
+      community.general.ufw:
+        rule: allow
+        port: "{{ item }}"
+        proto: tcp
+      loop: "{{ fw_allowed_tcp }}"
+
+    - name: Pare-feu local active par defaut (deny incoming)
+      community.general.ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+  handlers:
+    - name: rechargement sshd
+      ansible.builtin.systemd:
+        name: ssh
+        state: reloaded

@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 12 — Correlation: injection SQL confirmee par Suricata et les journaux web
+Date: 2026-11-26T20:27:02.000+0100
+
+Alerte Wazuh
+Niveau : 12
+Regle : 100600
+Description : Correlation: injection SQL confirmee par Suricata et les journaux web
+Source : 10.0.0.50
+Agent : SURICATA-PROBE
+Horodatage : 2026-11-26T20:27:01.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

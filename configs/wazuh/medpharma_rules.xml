@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MedPharma Distribution — règles Wazuh du Mini-SOC (local_rules)
+  Couverture : authentifications (SSH/Windows), alertes EVE Suricata,
+  journaux web, FIM, pfSense, corrélation multi-sources.
+  Les règles 100x0x sont les détections de base, 100x1x la corrélation.
+-->
+<rules>
+
+  <group name="medpharma,authentication,">
+
+    <!-- S2 : échecs d'authentification SSH (hôtes Linux) -->
+    <rule id="100100" level="5">
+      <decoded_as>sshd-auth-fail</decoded_as>
+      <description>Echec d'authentification SSH</description>
+    </rule>
+    <rule id="100101" level="10" frequency="8" timeframe="60">
+      <if_matched_sid>100100</if_matched_sid>
+      <same_srcip />
+      <description>Attaque par force brute SSH detectee (8 echecs en 60 s)</description>
+    </rule>
+
+    <!-- S3 : échecs d'ouverture de session Windows (événement 4625) -->
+    <rule id="100200" level="5">
+      <decoded_as>winevt-4625</decoded_as>
+      <description>Windows: echec d'ouverture de session (4625)</description>
+    </rule>
+    <rule id="100201" level="10" frequency="5" timeframe="60">
+      <if_matched_sid>100200</if_matched_sid>
+      <same_srcip />
+      <description>Windows: echecs d'authentification repetes (5 en 60 s)</description>
+    </rule>
+
+  </group>
+
+  <group name="medpharma,web,">
+
+    <!-- S5 : requêtes web suspectes dans les journaux Apache -->
+    <rule id="100205" level="5">
+      <decoded_as>apache-access</decoded_as>
+      <regex>(?i)GET \S*(union|select|%27|')</regex>
+      <description>Apache: requete web suspecte (motif injection SQL)</description>
+    </rule>
+
+  </group>
+
+  <group name="medpharma,suricata,">
+
+    <!-- Alertes EVE de la sonde Suricata, mappées par SID -->
+    <rule id="100210" level="10">
+      <decoded_as>suricata-eve</decoded_as>
+      <field name="sid">1000002</field>
+      <description>Suricata: tentative d'activation de la porte derivee vsftpd 2.3.4</description>
+    </rule>
+    <rule id="100211" level="10">
+      <decoded_as>suricata-eve</decoded_as>
+      <field name="sid">1000003</field>
+      <description>Suricata: injection SQL UNION SELECT detectee sur le reseau</description>
+    </rule>
+    <rule id="100212" level="10">
+      <decoded_as>suricata-eve</decoded_as>
+      <field name="sid">1000004</field>
+      <description>Suricata: injection SQL par tautologie detectee sur le reseau</description>
+    </rule>
+    <rule id="100213" level="8">
+      <decoded_as>suricata-eve</decoded_as>
+      <field name="sid">1000005</field>
+      <description>Suricata: rafale de tentatives de connexion SSH (vue reseau)</description>
+    </rule>
+    <rule id="100214" level="6">
+      <decoded_as>suricata-eve</decoded_as>
+      <field name="sid">1000001</field>
+      <description>Suricata: balayage de ports depuis le WAN simule</description>
+    </rule>
+
+  </group>
+
+  <group name="medpharma,ftp,">
+
+    <!-- S4 : confirmation côté hôte de la porte dérobée vsftpd -->
+    <rule id="100300" level="10">
+      <decoded_as>vsftpd-user</decoded_as>
+      <match>USER.*:\)</match>
+      <description>vsftpd: tentative d'activation de la porte derivee (cote hote)</description>
+    </rule>
+
+  </group>
+
+  <group name="medpharma,firewall,">
+
+    <!-- S7 : paquets bloqués par la politique de filtrage pfSense -->
+    <rule id="100400" level="5">
+      <decoded_as>filterlog-detail</decoded_as>
+      <match>BLOCK</match>
+      <description>pfSense: paquet bloque par la politique de filtrage inter-VLAN</description>
+    </rule>
+
+  </group>
+
+  <group name="medpharma,syscheck,">
+
+    <!-- S6 : modification d'un fichier système surveillé (FIM) -->
+    <rule id="100500" level="7">
+      <decoded_as>syscheck-file</decoded_as>
+      <description>syscheck: fichier systeme surveille modifie (FIM)</description>
+    </rule>
+
+  </group>
+
+  <group name="medpharma,correlation,">
+
+    <!-- S5 : corrélation réseau + journaux web (même IP source, 30 s) -->
+    <rule id="100600" level="12" timeframe="30">
+      <if_matched_sid>100205,100211</if_matched_sid>
+      <same_srcip />
+      <description>Correlation: injection SQL confirmee par Suricata et les journaux web</description>
+    </rule>
+    <rule id="100601" level="12" timeframe="30">
+      <if_matched_sid>100205,100212</if_matched_sid>
+      <same_srcip />
+      <description>Correlation: injection SQL confirmee par Suricata et les journaux web</description>
+    </rule>
+
+    <!-- S4 : corrélation réseau + hôte pour la porte dérobée vsftpd -->
+    <rule id="100610" level="12" timeframe="30">
+      <if_matched_sid>100210,100300</if_matched_sid>
+      <same_srcip />
+      <description>Correlation: exploitation vsftpd confirmee par le reseau et l'hote</description>
+    </rule>
+
+  </group>
+
+</rules>

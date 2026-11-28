@@ -1,0 +1,9 @@
+Scénario,Intitulé,MTTD (s),MTTR (s),Objectif MTTD<60,Objectif MTTR<120,Alertes,Actions AR,Notifications,Réponse,Blocage vérifié
+B0,Trafic bénin de référence,,,non atteint,sans objet,0,0,0,aucune (surveillance/notification),non applicable
+S1,Balayage de ports depuis le WAN simulé (Nmap),6.5,,atteint,sans objet,4,0,0,aucune (surveillance/notification),non applicable
+S2,Force brute SSH contre Metasploitable 2 (Hydra),30.0,2.0,atteint,atteint,10,1,2,réponse active (firewall-drop),oui (3/3 rejetées)
+S3,Échecs d'authentification Windows (4625),18.9,2.0,atteint,atteint,7,2,1,réponse active (firewall-drop),oui
+S4,Exploitation vsftpd 2.3.4 (Metasploitable 2),2.5,3.0,atteint,atteint,4,3,4,réponse active (firewall-drop),oui
+S5,Injection SQL contre DVWA (corrélation),5.0,3.0,atteint,atteint,4,2,3,réponse active (firewall-drop),oui
+S6,Modification d'un fichier surveillé (FIM),2.1,2.0,atteint,atteint,1,0,1,notification administrateur,non applicable
+S7,Accès inter-VLAN non autorisé (LAN -> SOC),3.1,0.0,atteint,atteint,1,0,0,"prévention pare-feu (immédiate, avant la détection)",oui (prévention pfSense)

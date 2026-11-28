@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 7 — syscheck: fichier systeme surveille modifie (FIM)
+Date: 2026-11-26T20:27:14.000+0100
+
+Alerte Wazuh
+Niveau : 7
+Regle : 100500
+Description : syscheck: fichier systeme surveille modifie (FIM)
+Source : None
+Agent : WEB-SRV
+Horodatage : 2026-11-26T20:27:12.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

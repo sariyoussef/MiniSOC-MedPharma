@@ -1,0 +1,15 @@
+From: minisoc@medpharma.local
+To: admin@medpharma.local
+Subject: [Mini-SOC MedPharma] Alerte niveau 10 — vsftpd: tentative d'activation de la porte derivee (cote hote)
+Date: 2026-11-26T20:26:36.000+0100
+
+Alerte Wazuh
+Niveau : 10
+Regle : 100300
+Description : vsftpd: tentative d'activation de la porte derivee (cote hote)
+Source : 10.0.0.50
+Agent : META2
+Horodatage : 2026-11-26T20:26:32.000+0100
+
+--
+Mini-SOC MedPharma (projet PFE)

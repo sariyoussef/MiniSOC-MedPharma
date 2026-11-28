@@ -1,0 +1,43 @@
+%YAML 1.1
+---
+# MedPharma Distribution — Suricata (sonde IDS du Mini-SOC)
+# Fichier de configuration utilisé par le banc d'essai et transposable au
+# paquet Suricata de pfSense (Services > Suricata > Interfaces).
+vars:
+  address-groups:
+    HOME_NET: "192.168.0.0/16"
+    EXTERNAL_NET: "10.0.0.0/24"
+    WAN_NET: "10.0.0.0/24"
+    DMZ_NET: "192.168.20.0/24"
+    WEB_SRV: "192.168.20.10"
+    DVWA: "192.168.20.20"
+    META2: "192.168.20.30"
+
+default-rule-path: /var/lib/suricata/rules
+rule-files:
+  - medpharma.rules
+
+outputs:
+  - eve-log:
+      enabled: "yes"
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            tagged-packets: "yes"
+        - anomaly:
+            enabled: "yes"
+  - stats:
+      enabled: "yes"
+      filename: stats.log
+
+af-packet:
+  - interface: eth0          # interface SPAN/miroir du trafic inter-VLAN
+    threads: 2
+    cluster-id: 99
+    defrag: "yes"
+    copy-mode: ips            # ips = blocage, ids = simple alerte
+    copy-iface: eth1
+
+logging:
+  default-log-level: notice
